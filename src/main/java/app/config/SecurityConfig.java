@@ -34,6 +34,7 @@ public class SecurityConfig {
             .cors(cors -> {}) // ✅ Habilita CORS com configuração do Bean abaixo
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/api/usuarios/login").permitAll()
+                .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/produtos/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/avaliacoes/**").authenticated()
                 .requestMatchers(HttpMethod.POST, "/api/produtos/**").hasAuthority("ADMIN")
