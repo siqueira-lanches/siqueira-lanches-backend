@@ -2,6 +2,7 @@ package app.config;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -10,7 +11,9 @@ import java.security.Key;
 @Component
 public class JwtServiceGenerator {
 
-    private final String secret = "MINHA_CHAVE_SECRETA_JWT_SEGURA_QUE_TEM_32_CHARS";
+    @Value("${jwt.secret}")
+    private String secret;
+
     private final long expirationMillis = 86400000;
 
     private Key getKey() {
